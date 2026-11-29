@@ -6,6 +6,9 @@ import {
   FiBookOpen,
   FiCalendar,
   FiCreditCard,
+  FiShoppingBag,
+  FiMessageSquare,
+  FiTag,
   FiFileText,
   FiHelpCircle,
   FiLayers,
@@ -17,7 +20,8 @@ import {
   FiBell,
   FiX,
 } from "react-icons/fi";
-import { clearToken } from "../api";
+import { adminApi, clearToken } from "../api";
+import "../site-chat.css";
 
 const links = [
   { to: "/", icon: FiBarChart2, label: "Dashboard" },
@@ -31,11 +35,35 @@ const links = [
   { to: "/videos", icon: FiLayers, label: "Videoclipuri" },
   { to: "/challenges", icon: FiTarget, label: "Provocări" },
   { to: "/announcements", icon: FiBell, label: "Anunțuri" },
+  { to: "/site-chat", icon: FiMessageSquare, label: "Chat site", badge: "siteChat" },
+  { to: "/orders", icon: FiShoppingBag, label: "Comenzi" },
+  { to: "/prices", icon: FiTag, label: "Prețuri cărți" },
   { to: "/books", icon: FiBookOpen, label: "Cărți PDF" },
 ];
 
 export default function Sidebar({ onLogout }) {
   const [open, setOpen] = useState(false);
+  const [chatUnread, setChatUnread] = useState(0);
+
+  // Bulina cu mesajele necitite din chatul de pe site.
+  useEffect(() => {
+    let active = true;
+    const check = () =>
+      adminApi
+        .siteChatUnread()
+        .then((res) => active && setChatUnread(res.unread || 0))
+        .catch(() => {});
+    const first = setTimeout(check, 0);
+    const id = setInterval(check, 20000);
+    const onUpdate = (e) => setChatUnread(Number(e.detail) || 0);
+    window.addEventListener("dfa:site-chat-unread", onUpdate);
+    return () => {
+      active = false;
+      window.removeEventListener("dfa:site-chat-unread", onUpdate);
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, []);
   const menu = useRef(null),
     closeButton = useRef(null),
     nav = useRef(null);
@@ -147,6 +175,11 @@ export default function Sidebar({ onLogout }) {
                 <l.icon />
               </span>
               <span className="sidebar__link-label">{l.label}</span>
+              {l.badge === "siteChat" && chatUnread > 0 ? (
+                <span className="sidebar__badge" aria-label={`${chatUnread} mesaje necitite`}>
+                  {chatUnread}
+                </span>
+              ) : null}
             </NavLink>
           ))}
         </nav>

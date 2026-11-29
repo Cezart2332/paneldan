@@ -20,6 +20,9 @@ import VideosPage from "./pages/VideosPage";
 import ChallengesPage from "./pages/ChallengesPage";
 import AnnouncementsPage from "./pages/AnnouncementsPage";
 import BooksPage from "./pages/BooksPage";
+import OrdersPage from "./pages/OrdersPage";
+import PricesPage from "./pages/PricesPage";
+import SiteChatPage from "./pages/SiteChatPage";
 import Sidebar from "./components/Sidebar";
 import "./App.css";
 import "./neutral.css";
@@ -53,6 +56,9 @@ function App() {
             <Route path="/challenges" element={<ChallengesPage />} />
             <Route path="/announcements" element={<AnnouncementsPage />} />
             <Route path="/books" element={<BooksPage />} />
+            <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/prices" element={<PricesPage />} />
+            <Route path="/site-chat" element={<SiteChatPage />} />
             <Route
               path="*"
               element={
@@ -97,6 +103,9 @@ function PanelLayout({ children, onLogout }) {
       "/challenges": "Provocări",
       "/announcements": "Anunțuri",
       "/books": "Cărți PDF",
+      "/orders": "Comenzi",
+      "/prices": "Prețuri cărți",
+      "/site-chat": "Chat site",
     }[location.pathname] || "Administrare";
   return (
     <div className={`app-layout${collapsed ? " sidebar-collapsed" : ""}`}>

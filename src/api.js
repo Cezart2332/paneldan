@@ -141,4 +141,19 @@ export const adminApi = {
   // Carti PDF cadou pentru abonatii Premium/VIP
   books: () => request('/api/admin/books'),
   sendBooks: () => request('/api/admin/books/send', { method: 'POST' }),
+  // Magazin (site): comenzi de carti tiparite / PDF si preturi
+  shopOrders: (params = {}) => request(`/api/admin/shop/orders?${new URLSearchParams(params)}`),
+  shopOrder: (id) => request(`/api/admin/shop/orders/${id}`),
+  updateShopOrder: (id, data) => request(`/api/admin/shop/orders/${id}`, { method: 'PUT', body: data }),
+  resendShopPdf: (id) => request(`/api/admin/shop/orders/${id}/send-pdf`, { method: 'POST' }),
+  shopProducts: () => request('/api/admin/shop/products'),
+  updateShopProduct: (sku, data) => request(`/api/admin/shop/products/${encodeURIComponent(sku)}`, { method: 'PUT', body: data }),
+  updateShopSettings: (data) => request('/api/admin/shop/settings', { method: 'PUT', body: data }),
+  // Chatul de pe site
+  siteChats: (params = {}) => request(`/api/admin/site-chat/conversations?${new URLSearchParams(params)}`),
+  siteChat: (id, after = 0) => request(`/api/admin/site-chat/conversations/${id}?after=${after}`),
+  siteChatReply: (id, body) => request(`/api/admin/site-chat/conversations/${id}/messages`, { method: 'POST', body: { body } }),
+  siteChatStatus: (id, status) => request(`/api/admin/site-chat/conversations/${id}`, { method: 'PUT', body: { status } }),
+  deleteSiteChat: (id) => request(`/api/admin/site-chat/conversations/${id}`, { method: 'DELETE' }),
+  siteChatUnread: () => request('/api/admin/site-chat/unread'),
 };
