@@ -23,6 +23,7 @@ import BooksPage from "./pages/BooksPage";
 import OrdersPage from "./pages/OrdersPage";
 import PricesPage from "./pages/PricesPage";
 import SiteChatPage from "./pages/SiteChatPage";
+import GiftsPage from "./pages/GiftsPage";
 import Sidebar from "./components/Sidebar";
 import "./App.css";
 import "./neutral.css";
@@ -47,6 +48,7 @@ function App() {
             <Route path="/" element={<DashboardPage />} />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/subscriptions" element={<SubscriptionsPage />} />
+            <Route path="/gifts" element={<GiftsPage />} />
             <Route path="/entries" element={<EntriesPage />} />
             <Route path="/questions" element={<QuestionsPage />} />
             <Route path="/meetings" element={<MeetingsPage />} />
@@ -94,6 +96,7 @@ function PanelLayout({ children, onLogout }) {
       "/": "Dashboard",
       "/users": "Utilizatori",
       "/subscriptions": "Abonamente",
+      "/gifts": "Abonamente cadou",
       "/entries": "Progres",
       "/questions": "Întrebări",
       "/meetings": "Calendar",

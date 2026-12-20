@@ -166,7 +166,7 @@ export default function SubscriptionsPage() {
                       PLAY_STORE: "Google Play",
                     }[String(row.store || "").toUpperCase()] ||
                       row.store ||
-                      "Manual"}
+                      (Number(row.isGift) ? "Cadou" : "Manual")}
                   </td>
                   <td className="td-date">{fmt(row.starts_at)}</td>
                   <td className="td-date">{fmt(row.ends_at)}</td>

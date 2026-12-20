@@ -141,6 +141,15 @@ export const adminApi = {
   // Carti PDF cadou pentru abonatii Premium/VIP
   books: () => request('/api/admin/books'),
   sendBooks: () => request('/api/admin/books/send', { method: 'POST' }),
+  // Abonamente cadou, trimise pe email
+  giftRecipients: (params, signal) => request(`/api/admin/gifts/recipients?${new URLSearchParams(params)}`, { signal }),
+  giftPreview: (body, signal) => request('/api/admin/gifts/preview', { method: 'POST', body, signal }),
+  giftTest: (body) => request('/api/admin/gifts/test', { method: 'POST', body }),
+  sendGifts: (body) => request('/api/admin/gifts', { method: 'POST', body }),
+  giftCampaigns: () => request('/api/admin/gifts'),
+  giftCampaign: (id) => request(`/api/admin/gifts/${id}`),
+  resendGift: (id) => request(`/api/admin/gifts/items/${id}/resend`, { method: 'POST' }),
+  revokeGift: (id) => request(`/api/admin/gifts/items/${id}/revoke`, { method: 'POST' }),
   // Magazin (site): comenzi de carti tiparite / PDF si preturi
   shopOrders: (params = {}) => request(`/api/admin/shop/orders?${new URLSearchParams(params)}`),
   shopOrder: (id) => request(`/api/admin/shop/orders/${id}`),
