@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { adminApi } from '../api';
 import { useInitialLoad } from '../hooks/useInitialLoad';
-import { PLANS, formatDays } from '../utils/gifts';
+import { PLANS, formatDays, people } from '../utils/gifts';
 
 const POLL_MS = 3000;
+const PAUSED_POLL_MS = 60_000;
 // Eticheta și culoarea folosite deja în panou pentru stări asemănătoare.
 const STATUS = {
   queued: ['În așteptare', 'closed'],
@@ -100,6 +101,7 @@ function GiftItems({ campaignId, pending, onChanged }) {
 /** Trimiterile anterioare și cine și-a activat cadoul. */
 export default function GiftHistory({ revision }) {
   const [campaigns, setCampaigns] = useState(null);
+  const [pause, setPause] = useState(null);
   const [error, setError] = useState('');
   const load = useCallback(
     () =>
@@ -107,6 +109,7 @@ export default function GiftHistory({ revision }) {
         .giftCampaigns()
         .then((data) => {
           setCampaigns(data.campaigns);
+          setPause(data.pause || null);
           setError('');
         })
         .catch((e) => setError(e.message)),
@@ -117,17 +120,25 @@ export default function GiftHistory({ revision }) {
     if (revision) load();
   }, [revision, load]);
 
-  const sending = Boolean(campaigns?.some((campaign) => campaign.pending > 0));
+  const waiting = (campaigns || []).reduce((sum, campaign) => sum + campaign.pending, 0);
+  const sending = waiting > 0;
+  const pollMs = pause ? PAUSED_POLL_MS : POLL_MS;
   useEffect(() => {
     if (!sending) return undefined;
-    const timer = setInterval(load, POLL_MS);
+    const timer = setInterval(load, pollMs);
     return () => clearInterval(timer);
-  }, [sending, load]);
+  }, [sending, pollMs, load]);
 
   return (
     <section className="form-card">
       <h3>Trimiteri</h3>
       {error ? <div className="form-error" role="alert">{error}</div> : null}
+      {pause && sending ? (
+        <div className="gift-pause" role="status">
+          <strong>Limita {pause.period === 'monthly' ? 'lunară' : 'zilnică'} de emailuri Resend a fost atinsă.</strong>{' '}
+          Mai așteaptă {people(waiting)}. Emailurile pleacă singure când se poate; încercăm din nou după {formatDate(pause.retryAt)}.
+        </div>
+      ) : null}
       {campaigns?.length === 0 ? <p className="muted">Nu ai trimis încă niciun abonament cadou.</p> : null}
       {(campaigns || []).map((campaign) => (
         <details key={campaign.id} className="gift-campaign" name="gift-campaign">
@@ -138,7 +149,7 @@ export default function GiftHistory({ revision }) {
             </span>
             <span className="gift-campaign__result">
               {campaign.pending
-                ? `Se trimite: ${campaign.total - campaign.pending} din ${campaign.total}`
+                ? `${pause ? 'În așteptare' : 'Se trimite'}: ${campaign.total - campaign.pending} din ${campaign.total}${pause ? ' gata' : ''}`
                 : `${campaign.redeemed} din ${campaign.total} au activat${campaign.failed ? `, ${campaign.failed} netrimise` : ''}`}
             </span>
           </summary>
