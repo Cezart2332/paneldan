@@ -147,6 +147,7 @@ export const adminApi = {
   giftTest: (body) => request('/api/admin/gifts/test', { method: 'POST', body }),
   sendGifts: (body) => request('/api/admin/gifts', { method: 'POST', body }),
   giftCampaigns: () => request('/api/admin/gifts'),
+  continueGifts: () => request('/api/admin/gifts/continue', { method: 'POST' }),
   giftCampaign: (id) => request(`/api/admin/gifts/${id}`),
   resendGift: (id) => request(`/api/admin/gifts/items/${id}/resend`, { method: 'POST' }),
   revokeGift: (id) => request(`/api/admin/gifts/items/${id}/revoke`, { method: 'POST' }),

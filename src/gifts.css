@@ -119,6 +119,11 @@
   }
 }
 .gift-pause {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 14px;
   padding: 12px 16px;
   border-radius: var(--radius-lg);
